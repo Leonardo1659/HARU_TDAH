@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="calma">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HARU — Asistente Virtual Educativo para Primaria y TDAH</title>
+  <meta name="description" content="Haru es un asistente virtual educativo por voz diseñado en la Universidad Salesiana de Bolivia para apoyar la organización de tareas paso a paso y el acompañamiento académico de niños de primaria con TDAH.">
+  <meta property="og:title" content="HARU — Asistente Virtual Educativo para Primaria y TDAH">
+  <meta property="og:description" content="Descarga Haru para Windows y Android, consulta el informe final del proyecto y explora el código fuente en GitHub.">
+  <meta property="og:image" content="assets/haru_banner.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/x-icon" href="assets/haru_icon.ico">
+  <link rel="apple-touch-icon" href="assets/haru_logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar" id="top">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand" aria-label="Inicio Haru TDAH">
+        <img src="assets/haru_logo.jpeg" alt="Logo de Haru" class="brand-logo" width="40" height="40">
+        <div class="brand-text">
+          <span class="brand-title">HARU TDAH</span>
+          <span class="brand-sub">Universidad Salesiana de Bolivia</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
+        <a href="#resumen">Resumen</a>
+        <a href="#descargas">Descargas</a>
+        <a href="#arquitectura">IA 5 Capas</a>
+        <a href="#documento">Documento</a>
+        <a href="#repositorio">GitHub</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-theme" id="theme-toggle" aria-label="Cambiar entre tema Calma y Noche" title="Cambiar tema visual">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <span class="theme-label" id="theme-label">Calma</span>
+        </button>
+
+        <a href="#descargas" class="btn btn-primary btn-nav-cta">Descargar</a>
+
+        <button type="button" class="btn-menu" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú de navegación">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#resumen">Resumen</a>
+      <a href="#descargas">Descargas</a>
+      <a href="#arquitectura">IA 5 Capas</a>
+      <a href="#documento">Documento</a>
+      <a href="#repositorio">GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Universidad Salesiana de Bolivia · Ingeniería de Sistemas
+          </div>
+          <h1>Acompañamiento paso a paso para niños de primaria con TDAH</h1>
+          <p class="hero-lead">
+            <strong>Haru</strong> es un asistente virtual educativo por voz diseñado para transformar tareas escolares extensas en micro-pasos claros, brindar pistas progresivas con Inteligencia Artificial segura y cuidar la concentración respetando el ritmo de cada estudiante.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#descargas" class="btn btn-primary btn-lg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <path d="M8 21h8M12 17v4"/>
+              </svg>
+              Descargar para Windows
+            </a>
+            <a href="#descargas" class="btn btn-amber btn-lg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="7" y="2" width="10" height="20" rx="2"/>
+                <path d="M12 18h.01"/>
+              </svg>
+              Descargar APK Android
+            </a>
+            <a href="https://github.com/Leonardo1659/HARU_TDAH" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg" data-config-href="githubRepo">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+              </svg>
+              Repositorio GitHub
+            </a>
+          </div>
+
+          <div class="hero-badges">
+            <span class="badge-pill">100 % Offline Ready</span>
+            <span class="badge-pill">IA Híbrida 5 Capas</span>
+            <span class="badge-pill">Privacidad Ley N.º 548</span>
+            <span class="badge-pill badge-version" id="release-version-badge" hidden>Versión <strong id="release-version-text"></strong></span>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="device-frame">
+            <div class="device-topbar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <span class="device-title">Haru — Compañero de Estudio (Windows &amp; Android)</span>
+            </div>
+            <img src="assets/screenshot_desktop.png" alt="Captura de pantalla de Haru con su avatar interactivo, paso actual y barra de progreso" width="960" height="600" loading="eager">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESCARGAS -->
+    <section class="section section-alt" id="descargas">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Instalación Sencilla</span>
+          <h2>Descarga Haru para tu dispositivo</h2>
+          <p>Elige la versión que necesitas para comenzar. Ambas incluyen funcionamiento sin conexión, voces educativas y Panel Docente protegido con PIN de 4 dígitos.</p>
+        </div>
+
+        <div class="download-grid">
+          <!-- Tarjeta Windows -->
+          <article class="card download-card featured-card">
+            <div class="card-badge-row">
+              <span class="chip chip-primary">Windows 10 / 11 (64 bits)</span>
+              <span class="chip chip-soft" data-release-tag>Recomendado para PC</span>
+            </div>
+            <div class="card-title-row">
+              <div class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.2L21 3v8.5h-9.5V4.3ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21V21l-9.5-1.3v-7.2Z"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Haru Escritorio</h3>
+                <p class="card-meta">Instalador web oficial (<code>Haru_Installer.exe</code> · ~150 KB)</p>
+              </div>
+            </div>
+
+            <p class="card-desc">
+              Al ejecutar <strong>Haru_Installer.exe</strong> verás primero los <strong>Términos y Condiciones</strong> claros. Al aceptarlos, descargará automáticamente el paquete completo con Python embebido (no necesitas instalar Python aparte), creará el acceso directo en el Escritorio con el ícono oficial de Haru y abrirá la aplicación.
+            </p>
+
+            <ul class="feature-list">
+              <li>10 misiones iniciales (2 por cada módulo escolar) y lector de guías en RAM</li>
+              <li>Comprobación Activa con lectura por voz y Zona de Juegos (Tres en Raya + Memorama)</li>
+              <li>Panel Docente con exportación a Excel real (<code>.xlsx</code>), HTML y enlaces a Ollama / Gemini</li>
+            </ul>
+
+            <div class="card-actions">
+              <a href="https://github.com/Leonardo1659/HARU_TDAH/releases/latest/download/Haru_Installer.exe" class="btn btn-primary btn-block" data-config-href="windowsInstaller">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Descargar Instalador Windows (.exe)
+              </a>
+              <div class="secondary-links">
+                <a href="https://github.com/Leonardo1659/HARU_TDAH/releases/latest/download/HARU_TDAH_Compartir.zip" data-config-href="windowsPortableZip">
+                  ¿Prefieres versión portable sin instalador? Descargar .zip (~81 MB)
+                </a>
+              </div>
+            </div>
+
+            <details class="help-accordion">
+              <summary>¿Windows muestra "Windows protegió su PC" (SmartScreen)?</summary>
+              <p>Es normal en software académico nuevo sin firma comercial. Haz clic en <strong>"Más información"</strong> y luego en <strong>"Ejecutar de todas formas"</strong> para ver los Términos e instalar Haru.</p>
+            </details>
+          </article>
+
+          <!-- Tarjeta Android -->
+          <article class="card download-card">
+            <div class="card-badge-row">
+              <span class="chip chip-amber">Android (APK Nativo)</span>
+              <span class="chip chip-soft">~137 MB · Kotlin + Compose</span>
+            </div>
+            <div class="card-title-row">
+              <div class="platform-icon platform-android" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.83 10.75 3.63 12.66 3.5 15h17c-.13-2.34-1.33-4.25-2.9-5.52ZM9 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2ZM5 16v4.5A1.5 1.5 0 0 0 6.5 22h11a1.5 1.5 0 0 0 1.5-1.5V16H5Z"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Haru Móvil</h3>
+                <p class="card-meta">Aplicación Android (<code>Haru_Amigo_Escolar_Final.apk</code>)</p>
+              </div>
+            </div>
+
+            <p class="card-desc">
+              Versión nativa para celulares y tablets con diseño adaptable vertical y horizontal. Funciona completamente sin conexión gracias a su motor de voz neuronal integrado en el dispositivo.
+            </p>
+
+            <ul class="feature-list">
+              <li>Voz neuronal 100 % offline integrada (Sherpa ONNX) con avatar interactivo</li>
+              <li>Reto de Colores con cámara (CameraX HSV) y Zona de Juegos cognitivos integrada</li>
+              <li>Compatible con IA Local en el dispositivo (PocketPal AI / Ollama LAN) o Gemini opcional</li>
+            </ul>
+
+            <div class="card-actions">
+              <a href="https://github.com/Leonardo1659/HARU_TDAH/releases/latest/download/Haru_Amigo_Escolar_Final.apk" class="btn btn-amber btn-block" data-config-href="androidApk">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Descargar Haru Android (.apk)
+              </a>
+              <div class="secondary-links">
+                <a href="https://github.com/Leonardo1659/HARU_TDAH/releases" target="_blank" rel="noopener noreferrer" data-config-href="githubReleases">
+                  Ver todas las versiones en GitHub Releases →
+                </a>
+              </div>
+            </div>
+
+            <details class="help-accordion">
+              <summary>¿Cómo instalar el APK en tu teléfono Android?</summary>
+              <p>Descarga el archivo <code>.apk</code>, tócalo desde tu carpeta de Descargas y habilita <strong>"Permitir instalar aplicaciones de esta fuente"</strong> cuando Android lo solicite.</p>
+            </details>
+          </article>
+        </div>
+
+        <!-- Franja para desarrolladores -->
+        <div class="dev-strip">
+          <div class="dev-strip-info">
+            <span class="chip chip-soft">Para Desarrolladores (Código Fuente)</span>
+            <h4>Ejecuta Haru directamente desde Python (3.10 – 3.14)</h4>
+            <p>Clona el repositorio y haz doble clic en <code>haru.pyw</code> (instala las dependencias automáticamente) o ejecuta por terminal:</p>
+          </div>
+          <div class="dev-strip-cmd">
+            <pre><code id="git-clone-code">git clone https://github.com/Leonardo1659/HARU_TDAH.git
+cd HARU_TDAH
+python -m pip install -r requirements.txt
+python main_haru_tdah.py</code></pre>
+            <button type="button" class="btn btn-copy" id="copy-clone-btn" aria-label="Copiar comando git clone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span id="copy-clone-text">Copiar comando</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUMEN DEL PROYECTO -->
+    <section class="section" id="resumen">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Resumen del Proyecto</span>
+          <h2>Diseñado para apoyar las funciones ejecutivas</h2>
+          <p>
+            Haru organiza las actividades escolares de primaria (Matemáticas, Lenguaje, Ciencias, Inglés y Hábitos) en una sola instrucción visible por vez, combinando refuerzo positivo, pausas activas y privacidad infantil desde el diseño.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"/>
+              </svg>
+            </div>
+            <h3>Avatar 3D y Semáforo Visual</h3>
+            <p>Avatar vectorial suavizado con 10 estados emocionales, 4 trajes desbloqueables y semáforo nativo en pantalla (Inicio, Avance y Meta) para mantener el foco sin hardware adicional.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </div>
+            <h3>Micro-Pasos y Comprobación Activa</h3>
+            <p>Divide cada tarea en pasos cortos y verifica el avance de forma no punitiva (sin restar estrellas), incluyendo lectura oral evaluada por voz o texto.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="22"/>
+              </svg>
+            </div>
+            <h3>Voz Neuronal y Karaoke</h3>
+            <p>Lectura de instrucciones con síntesis neuronal en español latino, subtítulos sincronizados palabra por palabra y respaldo alternativo mediante teclado según criterios DUA.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+              </svg>
+            </div>
+            <h3>Zona de Juegos y Reto de Colores</h3>
+            <p>Entrena la planificación y memoria de trabajo con <em>Tres en Raya</em> (algoritmo Minimax), <em>Memorama</em> y detección local de colores por cámara en espacio HSV sin grabar video.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <path d="M8 13h8M8 17h5"/>
+              </svg>
+            </div>
+            <h3>Panel Docente y Excel (.xlsx)</h3>
+            <p>Protegido con PIN de 4 dígitos (PBKDF2-HMAC-SHA256). Permite importar pensums PDF/DOCX/TXT, configurar Pomodoro y exportar reportes estilizados en Excel <code>.xlsx</code> y HTML.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <h3>Privacidad Infantil y RAM Efímera</h3>
+            <p>Cumple con la Ley N.º 548 y la guía UNICEF (2025): base de datos SQLite local, Modo Privado estricto, sin grabaciones de voz guardadas y archivos procesados solo en RAM.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARQUITECTURA DE IA EN 5 CAPAS -->
+    <section class="section section-alt" id="arquitectura">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Seguridad y Precisión</span>
+          <h2>Arquitectura Híbrida de IA en Cinco Capas</h2>
+          <p>
+            Cada consulta del estudiante pasa por una cadena jerárquica que prioriza la seguridad emocional del menor, la exactitud matemática local y la operación sin conexión.
+          </p>
+        </div>
+
+        <div class="layers-stack">
+          <div class="layer-card layer-0">
+            <div class="layer-num">Capa 0</div>
+            <div class="layer-body">
+              <h3>Filtro Guardián Infantil y Apoyo Emocional (Safety Guardrail)</h3>
+              <p>Intercepta lenguaje hostil, situaciones de acoso escolar (<em>bullying</em>), malestar emocional o intentos de manipulación (<em>prompt injection</em>) antes de consultar cualquier motor, aplicando excepciones académicas para no bloquear tareas escolares legítimas.</p>
+            </div>
+          </div>
+
+          <div class="layer-card layer-1">
+            <div class="layer-num">Capa 1</div>
+            <div class="layer-body">
+              <h3>Motor Determinista Local (AST, Ortografía, Memoria y SQLite)</h3>
+              <p>Evalúa operaciones aritméticas y problemas verbales mediante Árboles de Sintaxis Abstracta (<code>ast</code>) con exactitud determinista, normaliza errores ortográficos frecuentes en primaria y consulta contenido curricular en SQLite sin conexión.</p>
+            </div>
+          </div>
+
+          <div class="layer-card layer-2">
+            <div class="layer-num">Capa 2</div>
+            <div class="layer-body">
+              <h3>IA Generativa Local (Edge AI con Ollama)</h3>
+              <p>Conecta con modelos de lenguaje locales (<code>127.0.0.1:11434</code> en PC o apps locales en Android) para responder sin enviar datos del menor a servidores externos.</p>
+            </div>
+          </div>
+
+          <div class="layer-card layer-3">
+            <div class="layer-num">Capa 3</div>
+            <div class="layer-body">
+              <h3>IA Generativa en la Nube Opcional (Google Gemini Flash + Validación AST)</h3>
+              <p>Opera únicamente si un adulto la habilita y el <strong>Modo Privado está desactivado</strong>. Incluye validación cruzada con el motor AST de Capa 1: si un cálculo contradice el resultado exacto local, Haru descarta la alucinación.</p>
+            </div>
+          </div>
+
+          <div class="layer-card layer-4">
+            <div class="layer-num">Capa 4</div>
+            <div class="layer-body">
+              <h3>Andamiaje Pedagógico Local (Respaldo 100 % Offline)</h3>
+              <p>Garantiza continuidad total ante la falta de internet o de modelos activos, adaptando las pistas y el vocabulario al Perfil Pedagógico del estudiante (1.° a 6.° de Primaria).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCUMENTO DEL PROYECTO -->
+    <section class="section" id="documento">
+      <div class="container">
+        <div class="doc-card card">
+          <div class="doc-info">
+            <span class="section-tag">Documentación Académica Oficial</span>
+            <h2>Informe Final del Proyecto Integrador</h2>
+            <p class="doc-title">
+              «Diseño de un asistente virtual para la organización de tareas y el apoyo académico guiado de niños de primaria con TDAH»
+            </p>
+            <p class="doc-meta">
+              Documento PDF completo (38 páginas · ~0.8 MB) · Incluye planteamiento del problema, marco teórico (TDAH, DUA, IA responsable y Ley N.º 548), metodología, arquitectura de 5 capas, resultados técnicos (33 pruebas automatizadas) y anexos.
+            </p>
+            <div class="doc-actions">
+              <a href="docs/Informe_Final_Haru_TDAH.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-config-href="pdfDocument">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+                Leer Documento en Línea
+              </a>
+              <a href="docs/Informe_Final_Haru_TDAH.pdf" download="Informe_Final_Haru_TDAH.pdf" class="btn btn-outline" data-config-href="pdfDocument">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Descargar PDF
+              </a>
+              <button type="button" class="btn btn-soft" id="toggle-pdf-preview" aria-expanded="false" aria-controls="pdf-preview-box">
+                Vista previa aquí
+              </button>
+            </div>
+          </div>
+
+          <div class="doc-thumb">
+            <img src="assets/haru_banner.png" alt="Portada visual del proyecto Haru TDAH" width="460" height="260" loading="lazy">
+          </div>
+        </div>
+
+        <div class="pdf-preview-box" id="pdf-preview-box" hidden>
+          <div class="pdf-preview-bar">
+            <span>Vista previa — Informe_Final_Haru_TDAH.pdf</span>
+            <button type="button" class="btn-close-preview" id="close-pdf-preview">Ocultar vista previa</button>
+          </div>
+          <iframe id="pdf-iframe" title="Vista previa del Informe Final Haru TDAH" data-src="docs/Informe_Final_Haru_TDAH.pdf" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPOSITORIO GITHUB -->
+    <section class="section section-alt" id="repositorio">
+      <div class="container">
+        <div class="repo-card card">
+          <div class="repo-copy">
+            <span class="section-tag">Código Abierto y Transparencia</span>
+            <h2>Explora el repositorio oficial en GitHub</h2>
+            <p>
+              Todo el código fuente en Python (Escritorio), los 33 tests automatizados (`unittest`), los scripts de empaquetado seguro y los binarios compilados en Releases están disponibles públicamente para revisión académica y educativa.
+            </p>
+          </div>
+          <div class="repo-actions">
+            <a href="https://github.com/Leonardo1659/HARU_TDAH" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg" data-config-href="githubRepo">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+              </svg>
+              Abrir Leonardo1659/HARU_TDAH
+            </a>
+            <a href="https://github.com/Leonardo1659/HARU_TDAH/releases" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg" data-config-href="githubReleases">
+              Ver GitHub Releases
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="assets/haru_logo.jpeg" alt="Logo Haru" class="brand-logo" width="38" height="38">
+          <div class="brand-text">
+            <span class="brand-title">HARU TDAH</span>
+            <span class="brand-sub">Universidad Salesiana de Bolivia · Ingeniería de Sistemas</span>
+          </div>
+        </div>
+        <div class="legal-notice">
+          <strong>Aviso Pedagógico y Legal:</strong> Haru es una herramienta complementaria de apoyo organizativo y educativo; <strong>no realiza diagnósticos ni sustituye</strong> a docentes, familias ni profesionales de la salud. Marco de referencia: Ley N.º 070, R.M. N.º 1040/2022 y Ley N.º 548 (protección de datos de niñas y niños).
+        </div>
+      </div>
+
+      <div class="footer-team">
+        <h4>Integrantes del Equipo</h4>
+        <ul>
+          <li>Conde Merma Javier Leonardo</li>
+          <li>Espinoza Condori Ángel Fernando</li>
+          <li>Limachi Llusco Lizeth Gabriela</li>
+          <li>Mendoza Conde Rolando Junior</li>
+          <li>Nacho Hilari Alexander Aron</li>
+          <li>Calle Mamani María Elena</li>
+          <li>Mollo Ampuero José Fernando</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>Proyecto Integrador Haru · La Paz, Bolivia</span>
+      <span>Sitio web estático preparado para despliegue en Vercel</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

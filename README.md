@@ -95,7 +95,7 @@ flowchart TD
 ### 5. Panel Docente y Familiar (4 Pestañas)
 Protegido mediante PIN de 4 dígitos derivado con **PBKDF2-HMAC-SHA256** y bloqueo temporal progresivo contra intentos fallidos:
 1. **Misiones y Pasos:** Constructor visual tarjeta por tarjeta, Descomponedor IA y carga asíncrona de documentos escolares con barra de progreso en tiempo real.
-2. **Progreso y Descansos:** Indicadores clave (KPIs), gráficos de foco/pausas, bitácora detallada y exportación de reportes en CSV y HTML con gráficos SVG incrustados listos para imprimir en PDF.
+2. **Progreso y Descansos:** Indicadores clave (KPIs), gráficos de foco/pausas, bitácora detallada y exportación de reportes en Excel (`.xlsx`), CSV y HTML con gráficos SVG incrustados listos para imprimir en PDF.
 3. **Voz, Reloj e IA:** Selector de voces neuronales (Bolivia/Latam), tiempos Micro-Pomodoro, umbral de inactividad configurable, Comprobación Activa, tarjeta **Ollama Local** (LED de estado verde/rojo, modelo activo y selector dinámico), conmutador de *Modo Privado* y prueba de Gemini.
 4. **Seguridad y Perfil:** Cambio de PIN cifrado, **Perfil Pedagógico del Estudiante** (nombre y grado de `1.°` a `6.° de Primaria`), botones de prueba en vivo del Semáforo Visual y resumen del marco legal.
 
@@ -195,4 +195,5 @@ HARU_TDAH/
     ├── diagnostico.py               # Comprobación rápida e integral de salud del sistema
     ├── pregenerar_voz_offline.py    # Generador de banco de voz neuronal en caché
     └── empaquetar_zip.py            # Empacador portable seguro para distribución
+└── web/                             # Sitio web estático para Vercel (descargas, resumen y documento PDF)
 ```
