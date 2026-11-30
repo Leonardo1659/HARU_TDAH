@@ -1895,12 +1895,26 @@ class MotorIAHaru:
 
         # Capa 4: Respaldo pedagógico o conversacional empático local
         self.ultima_fuente = "Andamiaje Local"
+        ollama_listo = bool(getattr(self, "_ollama_modelo_cache", None))
+        guia_ia_adulto = ""
+        if not ollama_listo and (self.modo_privado or not self.api_key):
+            if self.modo_privado:
+                guia_ia_adulto = (
+                    " (Para preguntas más complejas sin salir de tu PC, un adulto puede instalar Ollama local "
+                    "o habilitar Gemini opcional en Panel Docente → Voz, Reloj e IA)."
+                )
+            else:
+                guia_ia_adulto = (
+                    " (Para preguntas más complejas, mamá, papá o tu docente pueden instalar Ollama local gratis "
+                    "o añadir una clave opcional de Gemini en Panel Docente → Voz, Reloj e IA)."
+                )
+
         if modo_charla_libre or not paso_actual:
             resp_fb = self._personalizar_respuesta_local(
                 "¡Qué interesante lo que me cuentas! Podemos charlar sobre tus metas de estudio, "
                 "preguntarme la hora, resolver cuentas o elegir una nueva misión cuando gustes.",
                 adaptar_grado=True,
-            )
+            ) + guia_ia_adulto
             return self._registrar_turno_chat(pregunta_raw, resp_fb)
 
         resp_fb = self._personalizar_respuesta_local(
@@ -1908,7 +1922,7 @@ class MotorIAHaru:
             f"hagamos primero este pasito: {(paso_actual or 'leer con calma el ejercicio')[:120]}. "
             f"Si quieres que resuelva una cuenta o lea un archivo de ejercicios, dímelo con gusto.",
             adaptar_grado=True,
-        )
+        ) + guia_ia_adulto
         return self._registrar_turno_chat(pregunta_raw, resp_fb)
 
     # =========================================================================
@@ -2333,6 +2347,44 @@ class MotorIAHaru:
         ]
         return pasos, pistas
 
+    @staticmethod
+    def _limpiar_pasos_y_pistas_coherentes(
+        pasos: List[str], pistas: List[str]
+    ) -> Tuple[List[str], List[str]]:
+        """Elimina numeraciones redundantes ('Paso 1:', '1.') y pasos duplicados."""
+        patron_num = re.compile(
+            r"^(?:paso\s*\d+\s*[:.\-–)]|\d+\s*[.):\-–]|[-•*]+)\s*",
+            flags=re.IGNORECASE,
+        )
+        pasos_limpios: List[str] = []
+        pistas_limpias: List[str] = []
+        vistos: set = set()
+
+        for idx, raw_p in enumerate(pasos or []):
+            texto = re.sub(r"\s+", " ", str(raw_p or "")).strip()
+            for _ in range(3):
+                nuevo = patron_num.sub("", texto).strip()
+                if nuevo == texto:
+                    break
+                texto = nuevo
+            if len(texto) < 6:
+                continue
+            clave = _normalizar_ia(texto)
+            if not clave or clave in vistos:
+                continue
+            vistos.add(clave)
+            pista_raw = pistas[idx] if idx < len(pistas) else "Avanza con calma un pedacito a la vez."
+            pista_txt = re.sub(r"\s+", " ", str(pista_raw or "")).strip() or "Avanza con calma un pedacito a la vez."
+            for _ in range(2):
+                np = patron_num.sub("", pista_txt).strip()
+                if np == pista_txt:
+                    break
+                pista_txt = np
+            pasos_limpios.append(texto[:210])
+            pistas_limpias.append((pista_txt or "Avanza con calma un pedacito a la vez.")[:210])
+
+        return pasos_limpios, pistas_limpias
+
     def descomponer_tarea_ia(
         self, tema_tarea: str, modulo_forzado: Optional[str] = None
     ) -> Tuple[List[str], List[str]]:
@@ -2355,6 +2407,7 @@ class MotorIAHaru:
             f"{contexto_pensum}Como especialista en psicopedagogía TDAH para niños de {grado_txt} en el módulo '{modulo}', "
             f"divide la tarea '{tema}' en exactamente 4 micro-pasos secuenciales CONCRETOS y verificables y 4 pistas breves. "
             f"REGLA DE CALIDAD: NO escribas pasos vacíos o genéricos como 'haz la primera parte' o 'completa la segunda parte'. "
+            f"NO antepongas 'Paso 1:' ni '1.' dentro de cada texto; escribe directo la acción. "
             f"Incluye ejercicios, operaciones, palabras clave o acciones exactas en el cuaderno extraídas del tema. "
             f"{instruccion_idioma}"
             f"Responde ÚNICAMENTE con un objeto JSON válido con las claves 'pasos' (4 strings) y 'pistas' (4 strings)."
@@ -2368,17 +2421,17 @@ class MotorIAHaru:
                     fin = respuesta.rfind("}")
                     if inicio != -1 and fin != -1:
                         datos = json.loads(respuesta[inicio:fin + 1])
-                        pasos = [_limpiar_respuesta_ia(str(x), max_chars=210) for x in datos.get("pasos", []) if str(x).strip()]
-                        pistas = [_limpiar_respuesta_ia(str(x), max_chars=210) for x in datos.get("pistas", []) if str(x).strip()]
+                        pasos_raw = [_limpiar_respuesta_ia(str(x), max_chars=210) for x in datos.get("pasos", []) if str(x).strip()]
+                        pistas_raw = [_limpiar_respuesta_ia(str(x), max_chars=210) for x in datos.get("pistas", []) if str(x).strip()]
+                        pasos, pistas = self._limpiar_pasos_y_pistas_coherentes(pasos_raw, pistas_raw)
                         if len(pasos) >= 2:
-                            while len(pistas) < len(pasos):
-                                pistas.append("Avanza con calma un pedacito a la vez.")
                             return pasos[:6], pistas[:len(pasos[:6])]
                 except Exception:
                     pass
 
         self.ultima_fuente = "Plantilla Psicopedagógica Local"
-        return self._descomponer_local_concreto(tema, modulo)
+        pasos_loc, pistas_loc = self._descomponer_local_concreto(tema, modulo)
+        return self._limpiar_pasos_y_pistas_coherentes(pasos_loc, pistas_loc)
 
     @staticmethod
     def _respuesta_llm_concuerda_con_calculos(
@@ -2826,6 +2879,19 @@ class MotorIAHaru:
 
         tareas_propuestas: List[Dict] = []
         nombres_vistos = set()
+        if self.db and hasattr(self.db, "listar_tareas"):
+            try:
+                for t_ex in self.db.listar_tareas():
+                    nom_ex = (t_ex.get("nombre") or "").strip().lower()
+                    if nom_ex:
+                        nombres_vistos.add(nom_ex)
+            except Exception:
+                pass
+
+        patron_hdr_num = re.compile(
+            r"^(?:(?:tema|unidad|actividad|tarea|ejercicio|m[oó]dulo|gu[ií]a|pr[aá]ctica|lecci[oó]n)\s*\d*\s*[:.\-–)]|\d+\s*[.):\-–])\s*",
+            flags=re.IGNORECASE,
+        )
 
         for idx, bloque in enumerate(bloques, start=1):
             limpio = re.sub(r"\s+", " ", bloque).strip()
@@ -2843,27 +2909,35 @@ class MotorIAHaru:
             )
 
             lineas_bloque = [ln.strip(" -•*#\t") for ln in bloque.splitlines() if ln.strip()]
-            encabezado_raw = lineas_bloque[0] if lineas_bloque else limpio[:55]
-            encabezado = re.sub(r"^(?:tema|unidad|actividad|tarea|ejercicio|m[oó]dulo|gu[ií]a)\s*\d*[:.\-]\s*", "", encabezado_raw, flags=re.IGNORECASE).strip()
+            encabezado = lineas_bloque[0] if lineas_bloque else limpio[:55]
+            for _ in range(4):
+                depurado = patron_hdr_num.sub("", encabezado).strip()
+                if depurado == encabezado:
+                    break
+                encabezado = depurado
             if len(encabezado) > 48:
                 encabezado = encabezado[:48].rsplit(" ", 1)[0].strip()
             if len(encabezado) < 4:
-                encabezado = f"Actividad {idx} de {documento.titulo_sugerido[:28]}"
+                encabezado = f"Actividad de {documento.titulo_sugerido[:28]}"
 
             prefijo_mod = f"{modulo_bloque} - "
             if not encabezado.lower().startswith(modulo_bloque.lower()[:5]):
-                nombre_candidato = f"{prefijo_mod}{encabezado}"
+                nombre_base = f"{prefijo_mod}{encabezado}"
             else:
-                nombre_candidato = encabezado
+                nombre_base = encabezado
 
-            if nombre_candidato.lower() in nombres_vistos:
-                nombre_candidato = f"{nombre_candidato} ({idx})"
+            nombre_candidato = nombre_base
+            sufijo = 2
+            while nombre_candidato.lower() in nombres_vistos:
+                nombre_candidato = f"{nombre_base} ({sufijo})"
+                sufijo += 1
             nombres_vistos.add(nombre_candidato.lower())
 
             pasos, pistas = self.descomponer_tarea_ia(
                 f"{encabezado}: {limpio[:240]}",
                 modulo_forzado=modulo_bloque,
             )
+            pasos, pistas = self._limpiar_pasos_y_pistas_coherentes(pasos, pistas)
 
             tareas_propuestas.append({
                 "nombre": nombre_candidato,

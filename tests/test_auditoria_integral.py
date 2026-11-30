@@ -1832,6 +1832,111 @@ class TestAuditoriaIntegralHaru(unittest.TestCase):
                     pass
             ctk.set_widget_scaling(1.0)
 
+    def test_23_mejoras_release_pin_excel_lectura_y_documentos(self):
+        """Verifica 10 misiones base, lectura por audio, Excel .xlsx, PIN 4 dígitos, enlaces IA y doc sin duplicados."""
+        import zipfile
+        from core.archivos_estudio import DocumentoEstudio
+        from core.comprobacion_activa import generar_reto_paso, validar_respuesta_reto
+
+        # 1) 10 misiones base (2 por cada uno de los 5 módulos) y cero falso positivo 'silla' en Inglés
+        tareas = self.db.listar_tareas()
+        self.assertGreaterEqual(len(tareas), 10)
+        for mod in self.db.MODULOS_CURRICULARES:
+            self.assertGreaterEqual(
+                len(self.db.listar_tareas_por_modulo(mod)),
+                2,
+                f"El módulo '{mod}' debe iniciar con al menos 2 misiones coherentes.",
+            )
+
+        ingles_1 = self.db.listar_tareas_por_modulo("Inglés")[0]
+        reto_ing_1 = generar_reto_paso(ingles_1["pasos"][0], 1, ingles_1["nombre"])
+        self.assertNotEqual(reto_ing_1.get("respuesta_principal"), "CHAIR")
+
+        # 2) Lectura/Lenguaje en comprobación activa usa audio/texto sin botones falsables
+        leng_1 = self.db.listar_tareas_por_modulo("Lenguaje")[0]
+        reto_lec = generar_reto_paso(leng_1["pasos"][1], 2, leng_1["nombre"])
+        self.assertEqual(reto_lec["tipo"], "lectura")
+        self.assertEqual(reto_lec["opciones"], [])
+        self.assertTrue(reto_lec.get("solo_voz_o_texto"))
+        self.assertTrue(validar_respuesta_reto(reto_lec, "La llama Luna camina por los Andes")[0])
+        self.assertFalse(validar_respuesta_reto(reto_lec, "Me salté la lectura")[0])
+
+        # 3) Exportación real Excel (.xlsx) con 3 hojas, columnas separadas, colores y protección OWASP
+        self.db.registrar_sesion("=SUM(1+1)", 3, 3, 120, 1, 2, 4, "COMPLETADA")
+        ruta_xlsx = os.path.join(self.temp_dir.name, "reporte_haru_sicopedagogico.xlsx")
+        self.db.exportar_reporte_xlsx(ruta_xlsx)
+        self.assertTrue(os.path.exists(ruta_xlsx))
+        with zipfile.ZipFile(ruta_xlsx, "r") as zf:
+            self.assertIsNone(zf.testzip())
+            self.assertIn("xl/worksheets/sheet1.xml", zf.namelist())
+            self.assertIn("xl/worksheets/sheet2.xml", zf.namelist())
+            self.assertIn("xl/worksheets/sheet3.xml", zf.namelist())
+            sheet1 = zf.read("xl/worksheets/sheet1.xml").decode("utf-8")
+            wb_xml = zf.read("xl/workbook.xml").decode("utf-8")
+            self.assertIn("Sesiones y Resumen", wb_xml)
+            self.assertIn("Descansos", wb_xml)
+            self.assertIn("Premios Canjeados", wb_xml)
+            self.assertIn("'=SUM(1+1)", sheet1)
+            self.assertIn('r="M', sheet1)
+
+        # 4) Extracción docente sin números repetidos en títulos ni pasos
+        from core.archivos_estudio import cargar_archivo_estudio
+
+        ruta_dup = os.path.join(self.temp_dir.name, "practica_numerada.txt")
+        Path(ruta_dup).write_text(
+            "Tema 1: 1. Sumas rápidas\n"
+            "Paso 1: Resuelve 12 + 5 y anota el resultado.\n"
+            "Paso 2: Verifica tus unidades.\n\n"
+            "Tema 2: 2. Sumas rápidas\n"
+            "1. Resuelve 20 + 4 en tu hoja limpia.",
+            encoding="utf-8",
+        )
+        doc_dup = cargar_archivo_estudio(ruta_dup)
+        self.assertTrue(doc_dup.exito)
+        extraidas = self.ia.extraer_tareas_de_documento(doc_dup)
+        self.assertGreaterEqual(len(extraidas), 2)
+        nombres_ext = [t["nombre"] for t in extraidas]
+        self.assertEqual(len(nombres_ext), len(set(n.lower() for n in nombres_ext)))
+        for t in extraidas:
+            self.assertNotRegex(t["nombre"], r"^[^-]+-\s*\d+\.")
+            for p in t["pasos"]:
+                self.assertNotRegex(p, r"^(?:Paso\s*\d+|\d+\.)")
+
+        # 5) PIN estrictamente de 4 dígitos, orientación IA compleja y enlaces AI Studio / Ollama
+        self.assertFalse(self.db.cambiar_pin_docente("12345"))
+        self.assertTrue(self.db.cambiar_pin_docente("4321"))
+        self.db.cambiar_pin_docente("1234")
+
+        resp_compleja = self.ia.responder_consulta_escolar(
+            "¿Por qué existen los agujeros negros en el universo profundo?",
+            "Ciencias Naturales - El Universo",
+            "Lee el tema del día.",
+        )
+        self.assertIn("Ollama", resp_compleja)
+        self.assertIn("Gemini", resp_compleja)
+
+        root = tk.Tk()
+        root.withdraw()
+        try:
+            panel = PanelDocente(
+                root,
+                motor_tdah=self.motor,
+                repositorio_db=self.db,
+                motor_ia=self.ia,
+                controlador_hardware=self.hw,
+                tema=TEMAS["CALMA"],
+            )
+            panel.withdraw()
+            panel.mostrar_seccion("voz_ia")
+            self.assertTrue(hasattr(panel, "btn_descargar_ollama"))
+            self.assertTrue(hasattr(panel, "btn_crear_api_key"))
+            panel.mostrar_seccion("seguridad")
+            panel.ent_pin_nuevo.insert(0, "987654")
+            self.assertLessEqual(len(panel.ent_pin_nuevo.get()), 4)
+            panel.cerrar_panel()
+        finally:
+            root.destroy()
+
 
 if __name__ == "__main__":
     unittest.main()

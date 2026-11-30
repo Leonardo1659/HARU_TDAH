@@ -654,16 +654,16 @@ class RepositorioTDAH:
             "nombre": "Lenguaje - Lectura de Cuento Corto",
             "categoria": "Lenguaje",
             "pasos": [
-                "Abre tu libro de lectura en el cuento de hoy y pon tu dedo en el título.",
-                "Lee en voz alta solo el primer párrafo despacito, respetando los puntos.",
-                "Cuéntame o escribe en una oración corta quién es el personaje principal.",
-                "Haz un pequeño dibujo de lo que más te gustó de la historia.",
+                "Abre tu libro o cuaderno de lectura en una hoja limpia y saca tu lápiz.",
+                "Lee en voz alta esta historia corta: «La llama Luna camina feliz por los Andes buscando flores amarillas.»",
+                "Cuéntame en voz alta o escribe una oración corta sobre quién es el personaje principal del cuento (Luna).",
+                "Haz un pequeño dibujo de la llama Luna con las flores de tu color favorito.",
             ],
             "pistas": [
-                "Si no encuentras la página, mira el número en la esquina inferior del libro.",
-                "Si una palabra es larga, divídela en palmadas sílaba por sílaba.",
-                "Piensa: ¿De qué animalito o niño habla el primer párrafo?",
-                "No tiene que ser perfecto, dibuja lo primero que imagines con tu color favorito.",
+                "Prepara solo tu libro o cuaderno y tu lápiz para comenzar con calma.",
+                "Lee palabra por palabra hasta el punto final: trata sobre la llama Luna y sus flores.",
+                "Recuerda: el personaje principal de la frase es la llama Luna en los Andes.",
+                "Dibuja a la llama Luna sonriendo junto a flores amarillas o del color que prefieras.",
             ],
         },
         {
@@ -671,12 +671,12 @@ class RepositorioTDAH:
             "categoria": "Ciencias",
             "pasos": [
                 "Prepara tus colores azul, amarillo y verde junto a tu cuaderno.",
-                "Dibuja un sol brillante arriba y un río o mar en la parte de abajo.",
-                "Dibuja una nube blanca y flechitas que muestren cómo sube el vapor y cae la lluvia.",
+                "Dibuja un sol brillante arriba y un río o mar azul en la parte de abajo.",
+                "Dibuja una nube blanca y flechitas que muestren cómo sube el vapor y cae la lluvia del ciclo del agua.",
             ],
             "pistas": [
                 "Saca únicamente esos 3 colores de tu estuche para no distraerte.",
-                "El sol calienta el agua del río; dibújalo en una esquina superior.",
+                "El sol amarillo calienta el agua del río; dibújalo en una esquina superior.",
                 "Recuerda: el agua sube como vapor (evaporación), forma nubes y baja como lluvia.",
             ],
         },
@@ -698,16 +698,86 @@ class RepositorioTDAH:
             "nombre": "Inglés - Jugando con Palabras",
             "categoria": "Inglés",
             "pasos": [
-                "¡Hello! Vamos a aprender inglés. Primero, saca tu cuaderno y ponte cómodo en tu silla para empezar.",
+                "¡Hello! Vamos a aprender inglés. Primero, saca tu cuaderno y tu lápiz sobre la mesa para empezar.",
                 "Busca algo de color azul cerca de ti y tócalo. Azul en inglés se dice BLUE. ¡Repite conmigo: BLUE!",
                 "Ahora, haz el sonido de un gatito. ¡Miau! Gato en inglés se dice CAT. ¡Dilo muy fuerte: CAT!",
                 "¡You are a champion! Para terminar, da tres aplausos mientras cuentas: One, Two, Three! ¡Y guarda tu cuaderno!",
             ],
             "pistas": [
-                "Solo necesitas tu cuaderno de inglés y estar bien sentado.",
+                "Solo necesitas tu cuaderno de inglés y tu lápiz listos sobre la mesa.",
                 "Puede ser un lápiz, un juguete o tu ropa que sea de color blue (azul).",
                 "Imagina que eres un gatito (cat) y haz su sonido.",
                 "One es uno, Two es dos, Three es tres. ¡Aplaude en cada número y luego guarda tus cosas!",
+            ],
+        },
+        {
+            "nombre": "Matemáticas - Restas Fáciles en Cuaderno",
+            "categoria": "Matemáticas",
+            "pasos": [
+                "Saca tu cuaderno de cuadros, tu lápiz y tu borrador sobre el escritorio.",
+                "Escribe con números claros la siguiente resta en tu hoja: 18 - 6.",
+                "Calcula cuánto queda al quitar 6 unidades a 18 (18 - 6) y anota el resultado.",
+            ],
+            "pistas": [
+                "Acomoda solo tu cuaderno y lápiz frente a ti.",
+                "Alinea el 6 justo debajo del 8 en la columna de las unidades.",
+                "Cuenta hacia atrás 6 pasitos desde 18: 17, 16, 15, 14, 13 y 12.",
+            ],
+        },
+        {
+            "nombre": "Lenguaje - Palabras con Acción (Verbos)",
+            "categoria": "Lenguaje",
+            "pasos": [
+                "Prepara tu cuaderno de lenguaje y tu lápiz sobre la mesa.",
+                "Lee en voz alta esta oración con calma: «Mateo salta alegre y dibuja una estrella en su cuaderno.»",
+                "Dime en voz alta o escribe cuál es un verbo de acción en esa oración (por ejemplo, saltar o dibujar).",
+            ],
+            "pistas": [
+                "Ten listos únicamente tu cuaderno y lápiz.",
+                "Fíjate en las acciones que está haciendo Mateo en la frase.",
+                "Los verbos indican movimiento o acción, como saltar o dibujar.",
+            ],
+        },
+        {
+            "nombre": "Ciencias Naturales - Las Plantas y la Fotosíntesis",
+            "categoria": "Ciencias",
+            "pasos": [
+                "Saca tu cuaderno de ciencias y tus colores verde, amarillo y azul.",
+                "Dibuja una planta completa con sus raíces abajo, su tallo y sus hojas verdes.",
+                "Anota qué necesita la planta para la fotosíntesis: luz del sol, agua y aire para darnos oxígeno.",
+            ],
+            "pistas": [
+                "Usa solo los colores verde, amarillo y azul para enfocarte.",
+                "Las raíces van bajo la tierra y absorben el agua.",
+                "La fotosíntesis transforma sol, agua y aire en alimento para la planta y oxígeno limpio.",
+            ],
+        },
+        {
+            "nombre": "Inglés - Saludos y Naturaleza",
+            "categoria": "Inglés",
+            "pasos": [
+                "Prepara tu cuaderno de inglés y tus lápices de color amarillo y marrón.",
+                "Dibuja un sol brillante en tu hoja y repite en voz alta: Sol en inglés se dice SUN.",
+                "Dibuja un perrito simpático abajo y repite en voz alta: Perro en inglés se dice DOG.",
+            ],
+            "pistas": [
+                "Saca tu cuaderno de inglés y dos colores para trabajar tranquilo.",
+                "Acuérdate de la pronunciación: SUN significa sol brillante.",
+                "DOG es perro en inglés; puedes imitar su ladrido suave mientras practicas.",
+            ],
+        },
+        {
+            "nombre": "Organización - Mesa Lista para Estudiar",
+            "categoria": "Hábitos y Orden",
+            "pasos": [
+                "Retira juguetes, controles o pantallas de tu mesa y deja solo tu espacio de estudio libre.",
+                "Coloca tu cuaderno abierto y tu lápiz listo frente a ti.",
+                "Guarda los demás colores dentro de tu estuche cerrado y toma una respiración tranquila.",
+            ],
+            "pistas": [
+                "Una mesa despejada ayuda a que tu mente no se distraiga.",
+                "Deja únicamente el cuaderno y el lápiz que vas a usar ahora.",
+                "Tu estuche cerrado evita que los objetos rueden mientras estudias.",
             ],
         },
     ]
@@ -781,13 +851,35 @@ class RepositorioTDAH:
             cursor = conn.cursor()
             ahora = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             cursor.execute("SELECT COUNT(*) as total FROM tareas")
-            if cursor.fetchone()["total"] == 0:
+            total_tareas = cursor.fetchone()["total"]
+            cursor.execute("SELECT valor FROM perfil_progreso WHERE clave = 'misiones_base_v2'")
+            row_v2 = cursor.fetchone()
+            ya_migrado_v2 = bool(row_v2 and row_v2["valor"] == "1")
+
+            if total_tareas == 0:
                 for t in tareas_base:
                     self._insertar_tarea_base_con_pasos(cursor, t, ahora)
             else:
                 for t in tareas_base:
-                    if t["categoria"] == "Inglés":
+                    if not ya_migrado_v2 or t["categoria"] == "Inglés":
                         self._insertar_tarea_base_con_pasos(cursor, t, ahora)
+                if not ya_migrado_v2:
+                    # Actualizar pasos de tareas predeterminadas antiguas si tenían 'silla' o lectura sin texto
+                    for t in tareas_base:
+                        if t["nombre"] in ("Inglés - Jugando con Palabras", "Lenguaje - Lectura de Cuento Corto"):
+                            cursor.execute(
+                                "SELECT id FROM tareas WHERE nombre = ? AND es_predeterminada = 1",
+                                (t["nombre"],),
+                            )
+                            row_upd = cursor.fetchone()
+                            if row_upd:
+                                self._sincronizar_pasos_normalizados(
+                                    cursor, int(row_upd["id"]), t["pasos"], t["pistas"]
+                                )
+            cursor.execute(
+                "INSERT INTO perfil_progreso (clave, valor) VALUES ('misiones_base_v2', '1') "
+                "ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor"
+            )
 
             preferencias_defecto = {
                 "schema_version": self.SCHEMA_VERSION,
@@ -1049,7 +1141,7 @@ class RepositorioTDAH:
         if not isinstance(nuevo_pin, str):
             return False
         limpio = nuevo_pin.strip()
-        if not re.fullmatch(r"[0-9]{4,6}", limpio):
+        if not re.fullmatch(r"[0-9]{4}", limpio):
             return False
 
         nuevo_salt = secrets.token_hex(16)
@@ -1330,7 +1422,7 @@ class RepositorioTDAH:
         return eliminado
 
     def restaurar_misiones_predeterminadas(self) -> None:
-        """Restaura las 5 misiones base junto con sus pasos normalizados."""
+        """Restaura las 10 misiones base (2 por módulo) junto con sus pasos normalizados."""
         ahora = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         with self._conectar() as conn:
             cursor = conn.cursor()
@@ -2028,6 +2120,18 @@ class RepositorioTDAH:
                     _sanitizar_celda_csv(s["estado_final"]),
                 ])
         return ruta_destino
+
+    def exportar_reporte_xlsx(self, ruta_destino: str) -> str:
+        """Exporta el reporte psicopedagógico en libro Excel `.xlsx` real con 3 hojas y colores."""
+        from core.exportador_excel import generar_reporte_xlsx
+
+        resumen = self.obtener_estadisticas_resumen()
+        resumen["nombre_estudiante"] = self.obtener_preferencia("nombre_estudiante", "") or "Estudiante"
+        resumen["grado_primaria"] = self.obtener_preferencia("grado_primaria", "") or "Primaria"
+        sesiones = self.obtener_historial_sesiones(limite=300)
+        descansos = self.obtener_bitacora_descansos(limite=150)
+        canjes = self.obtener_historial_canjes(limite=150)
+        return generar_reporte_xlsx(ruta_destino, resumen, sesiones, descansos, canjes)
 
     def exportar_reporte_html(self, ruta_destino: str) -> str:
         from ui.iconos import svg_icono_html

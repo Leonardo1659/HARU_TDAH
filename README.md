@@ -138,7 +138,7 @@ Haru funciona al 100% sin claves ni internet, pero puedes potenciar las explicac
 # Diagnóstico integral del entorno (módulos, micrófono, voz, base de datos, Ollama y API)
 python tools/diagnostico.py
 
-# Ejecución de la suite completa de pruebas unitarias y de integración (31/31 tests)
+# Ejecución de la suite completa de pruebas unitarias y de integración (33/33 tests)
 python -m unittest discover -s tests -v
 
 # Compilación de Haru.exe autónomo (lanzador nativo C# + Python embebido en dist/Haru/)
@@ -146,6 +146,9 @@ python tools/compilar_exe.py
 
 # Generación del paquete .zip portable (excluye claves .env, logs y bases .db locales)
 python tools/empaquetar_zip.py
+
+# Compilación del instalador web nativo (Haru_Installer.exe con Términos y Condiciones)
+python tools/compilar_instalador.py
 ```
 
 ---
@@ -163,9 +166,10 @@ HARU_TDAH/
 │   └── img/                         # Icono oficial (haru_icon.ico), banner (haru_banner.png) e ilustraciones
 ├── core/                            # Lógica pedagógica, base de datos y controladores
 │   ├── archivos_estudio.py          # Lector local de documentos (.pdf, .docx, .txt, .md, .csv)
-│   ├── comprobacion_activa.py       # Motor de micro-validación contextual de pasos
+│   ├── comprobacion_activa.py       # Motor de micro-validación contextual de pasos (lectura por audio)
 │   ├── config.py                    # Gestión centralizada de rutas (código fuente y entorno portable)
 │   ├── eventos.py                   # Bus asíncrono y reactivo de eventos de UI
+│   ├── exportador_excel.py          # Generador nativo de libros Excel (.xlsx) estilizados sin dependencias
 │   ├── motor_tdah.py                # Máquina de estados pedagógica, Pomodoro, inactividad y economía de fichas
 │   ├── repositorio_db.py            # Base relacional SQLite WAL en 3FN (PIN PBKDF2, pasos y auditoría)
 │   ├── semaforo_visual.py           # Controlador nativo del Semáforo Visual Pedagógico (Inicio, Avance, Meta)
@@ -182,11 +186,12 @@ HARU_TDAH/
 │   ├── panel_docente.py             # Dashboard en 4 pestañas (misiones, reportes, Ollama/voz y perfil/seguridad)
 │   ├── reto_colores_modal.py        # Reto sensorial interactivo con cámara web
 │   └── theme.py                     # Paletas cromáticas ergonómicas (Calma, Día, Noche)
-├── tests/                           # Batería de pruebas automatizadas (31 tests)
+├── tests/                           # Batería de pruebas automatizadas (33 tests)
 │   ├── test_motor_tdah.py           # Pruebas del motor pedagógico, base de datos y semáforo visual
 │   └── test_auditoria_integral.py   # Pruebas integrales de seguridad, IA, documentos, sesiones y UI
 └── tools/                           # Utilidades de compilación, empaquetado y diagnóstico
     ├── compilar_exe.py              # Compilador de Haru.exe (lanzador C# csc.exe + Python 3.14 embebido)
+    ├── compilar_instalador.py       # Compilador de Haru_Installer.exe (instalador web con Términos)
     ├── diagnostico.py               # Comprobación rápida e integral de salud del sistema
     ├── pregenerar_voz_offline.py    # Generador de banco de voz neuronal en caché
     └── empaquetar_zip.py            # Empacador portable seguro para distribución

@@ -169,7 +169,7 @@ class ModalPinDocente(ctk.CTkToplevel):
             self._refrescar_puntos()
         elif tecla in ("OK", "✔"):
             self._validar_pin()
-        elif tecla.isdigit() and len(self._pin) < 6:
+        elif tecla.isdigit() and len(self._pin) < 4:
             self._pin += tecla
             self._refrescar_puntos()
             if len(self._pin) == 4:
@@ -650,7 +650,7 @@ class ModalComprobacionPaso(ctk.CTkToplevel):
         self.intentos_fallidos = 0
 
         self.title(f"Comprobación Activa — Paso {numero_paso}")
-        self.geometry("560x455")
+        self.geometry("600x495")
         self.resizable(False, False)
         self.configure(fg_color=tema["bg_stage"])
         self.transient(parent)
@@ -697,44 +697,82 @@ class ModalComprobacionPaso(ctk.CTkToplevel):
             text=self.reto.get("pregunta", "¿Completaste este paso?"),
             font=ctk.CTkFont(family="Segoe UI", size=15, weight="bold"),
             text_color=self.tema["text_primary"],
-            wraplength=480,
+            wraplength=465,
             justify="center",
         )
         self.lbl_pregunta.pack(padx=14, pady=12)
 
-        # Botones grandes de opciones táctiles
+        # Botones grandes de opciones táctiles o modo lectura por voz sin botones falsables
         marco_opciones = ctk.CTkFrame(card, fg_color="transparent")
         marco_opciones.pack(fill="x", padx=18, pady=(2, 8))
 
         opciones = list(self.reto.get("opciones", []))
-        es_corto = all(len(str(op)) <= 10 for op in opciones) and len(opciones) <= 4
-        if es_corto:
-            fila_h = ctk.CTkFrame(marco_opciones, fg_color="transparent")
-            fila_h.pack()
-            for op in opciones:
-                ctk.CTkButton(
-                    fila_h,
-                    text=str(op),
-                    height=46,
-                    width=max(106, min(145, 460 // max(1, len(opciones)))),
-                    corner_radius=16,
-                    fg_color=self.tema["btn_stage_pill"],
-                    hover_color=self.tema["btn_green"],
-                    font=ctk.CTkFont(size=16, weight="bold"),
-                    command=lambda r=str(op): self.evaluar_respuesta(r),
-                ).pack(side="left", padx=5, pady=4)
+        es_solo_voz = bool(self.reto.get("solo_voz_o_texto")) or not opciones
+        if es_solo_voz:
+            tarjeta_audio = ctk.CTkFrame(
+                marco_opciones,
+                fg_color=self.tema["card_inner"],
+                border_color=self.tema["btn_purple"],
+                border_width=2,
+                corner_radius=18,
+            )
+            tarjeta_audio.pack(fill="x", pady=4)
+            ctk.CTkButton(
+                tarjeta_audio,
+                text="Leer / Contar en Voz Alta",
+                image=icono_ctk("mic", "#ffffff", 20),
+                compound="left",
+                height=50,
+                corner_radius=16,
+                fg_color=self.tema["btn_purple"],
+                hover_color=self.tema["btn_purple_hover"],
+                text_color="#ffffff",
+                font=ctk.CTkFont(size=15, weight="bold"),
+                command=self._iniciar_escucha_voz,
+            ).pack(fill="x", padx=20, pady=(14, 6))
+            ctk.CTkLabel(
+                tarjeta_audio,
+                text="Habla con tu micrófono (o escribe tu respuesta abajo si esta PC no tiene micrófono).",
+                font=ctk.CTkFont(size=11, weight="bold"),
+                text_color=self.tema["text_secondary"],
+                wraplength=460,
+                justify="center",
+            ).pack(padx=14, pady=(0, 12))
         else:
-            for op in opciones:
-                ctk.CTkButton(
-                    marco_opciones,
-                    text=str(op),
-                    height=40,
-                    corner_radius=14,
-                    fg_color=self.tema["btn_stage_pill"],
-                    hover_color=self.tema["btn_green"],
-                    font=ctk.CTkFont(size=14, weight="bold"),
-                    command=lambda r=str(op): self.evaluar_respuesta(r),
-                ).pack(fill="x", pady=3)
+            es_corto = all(len(str(op)) <= 10 for op in opciones) and len(opciones) <= 4
+            if es_corto:
+                fila_h = ctk.CTkFrame(marco_opciones, fg_color="transparent")
+                fila_h.pack()
+                for op in opciones:
+                    ctk.CTkButton(
+                        fila_h,
+                        text=str(op),
+                        height=46,
+                        width=max(106, min(145, 480 // max(1, len(opciones)))),
+                        corner_radius=16,
+                        fg_color=self.tema["card_inner"],
+                        hover_color=self.tema["btn_green"],
+                        border_width=2,
+                        border_color=self.tema["btn_stage_border"],
+                        text_color=self.tema["text_primary"],
+                        font=ctk.CTkFont(size=16, weight="bold"),
+                        command=lambda r=str(op): self.evaluar_respuesta(r),
+                    ).pack(side="left", padx=5, pady=4)
+            else:
+                for op in opciones:
+                    ctk.CTkButton(
+                        marco_opciones,
+                        text=str(op),
+                        height=42,
+                        corner_radius=14,
+                        fg_color=self.tema["card_inner"],
+                        hover_color=self.tema["btn_green"],
+                        border_width=2,
+                        border_color=self.tema["btn_stage_border"],
+                        text_color=self.tema["text_primary"],
+                        font=ctk.CTkFont(size=14, weight="bold"),
+                        command=lambda r=str(op): self.evaluar_respuesta(r),
+                    ).pack(fill="x", pady=3)
 
         # Fila de respuesta hablada por micrófono o escrita
         fila_voz = ctk.CTkFrame(card, fg_color="transparent")

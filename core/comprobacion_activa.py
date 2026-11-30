@@ -877,7 +877,10 @@ def generar_reto_paso(
                 break
 
     # Si el paso pide traducir al inglés usando solo la palabra en español (ej. "¿Cómo se dice perro en inglés?")
-    if not hallazgos_vocab_ing and tiene_contexto_ingles:
+    pide_traduccion_ingles = bool(
+        re.search(r"(?:como se dice|traduc\w*|en ingles|significa|se dice\b)", norm)
+    )
+    if not hallazgos_vocab_ing and tiene_contexto_ingles and pide_traduccion_ingles:
         for entrada_ing in _VOCABULARIO_INGLES:
             _en_u, _toks_e, es_trad, _dist_e, _var_e = entrada_ing
             es_norm = _normalizar(es_trad)
@@ -1081,30 +1084,25 @@ def generar_reto_paso(
             "acepta_voz_descriptiva": False,
         })
 
-    # 5. Paso de lectura activa, personaje o redacción comprensiva (sin botones vacíos)
+    # 5. Paso de lectura activa, personaje o redacción comprensiva (solo voz o texto real; sin opciones falsables)
     if re.search(r"\b(lee|leer|leiste|parrafo|personaje|oracion|cuento)\b", norm):
         if "personaje" in norm:
-            etiqueta_ok = "El personaje principal del texto"
-            distractores_lec = ["El control del televisor", "La tabla del 9"]
-            preg_lec = "¡Comprensión lectora! ¿Qué identificaste o escribiste sobre el cuento en tu cuaderno?"
+            etiqueta_ok = "El personaje principal del cuento"
+            preg_lec = "¡Comprensión lectora! Cuéntame en voz alta o escribe quién es el personaje principal o qué pasó:"
         elif "oracion" in norm:
-            etiqueta_ok = "Mi oración corta sobre el texto"
-            distractores_lec = ["Saltarme todo el texto", "Una lista de compras"]
-            preg_lec = "¡Reto de cuaderno! ¿Qué anotaste en este paso después de leer?"
+            etiqueta_ok = "Oración corta sobre el texto"
+            preg_lec = "¡Reto de lectura! Dime en voz alta o escribe la oración o acción principal que identificaste:"
         else:
-            etiqueta_ok = "Leí el párrafo respetando puntos"
-            distractores_lec = ["Cerré el libro sin leer", "Me salté la lectura"]
-            preg_lec = "¡Cuéntame en voz alta o escribe una idea de lo que leíste en tu texto!"
-        opciones = [etiqueta_ok] + distractores_lec
-        rng = random.Random(len(texto_paso_str) + numero_paso_int * 3)
-        rng.shuffle(opciones)
+            etiqueta_ok = "Lectura del párrafo en voz alta"
+            preg_lec = "¡Lectura en voz alta! Presiona «Leer / Contar en Voz Alta» y cuéntame qué leíste en tu texto:"
         return _registrar_reto_nuevo({
             "tipo": "lectura",
             "nivel": "avanzado" if es_paso_avanzado else "intermedio",
             "pregunta": preg_lec,
-            "opciones": opciones,
+            "opciones": [],
+            "solo_voz_o_texto": True,
             "respuesta_principal": etiqueta_ok,
-            "respuestas_validas": {_normalizar(etiqueta_ok)} | kws_contexto,
+            "respuestas_validas": kws_contexto,
             "numeros_validos": set(),
             "palabras_clave": kws_contexto,
             "acepta_voz_descriptiva": True,

@@ -1410,13 +1410,13 @@ class PanelDocente(ctk.CTkToplevel):
 
         ctk.CTkButton(
             barra_exp,
-            text="Tabla Excel (CSV)",
+            text="Exportar Excel (.xlsx)",
             image=icono_ctk("table", "#ffffff", 16),
             compound="left",
             fg_color=self.tema["btn_stage_pill"],
             hover_color=self.tema["btn_stage_pill_hover"],
             corner_radius=14,
-            width=185,
+            width=195,
             height=38,
             font=ctk.CTkFont(size=13, weight="bold"),
             command=self._exportar_csv,
@@ -1707,14 +1707,18 @@ class PanelDocente(ctk.CTkToplevel):
             return
         ruta = filedialog.asksaveasfilename(
             parent=self,
-            title="Guardar Reporte Excel (CSV)",
-            defaultextension=".csv",
-            initialfile="reporte_haru_tdah.csv",
-            filetypes=[("Archivo CSV (Excel)", "*.csv")],
+            title="Guardar Reporte Psicopedagógico Excel",
+            defaultextension=".xlsx",
+            initialfile="reporte_haru_sicopedagogico.xlsx",
+            filetypes=[("Libro de Excel (.xlsx)", "*.xlsx"), ("Tabla CSV (Excel)", "*.csv")],
         )
         if ruta:
-            self.db.exportar_reporte_csv(ruta)
-            self.notificar("Reporte CSV exportado con éxito.")
+            if ruta.lower().endswith(".csv") or not hasattr(self.db, "exportar_reporte_xlsx"):
+                self.db.exportar_reporte_csv(ruta)
+                self.notificar("Reporte CSV (reporte_haru_sicopedagogico) exportado con éxito.")
+            else:
+                self.db.exportar_reporte_xlsx(ruta)
+                self.notificar("Reporte Excel (reporte_haru_sicopedagogico.xlsx) con formato y colores exportado.")
 
     def _exportar_html(self) -> None:
         if not self.db:
@@ -1886,14 +1890,29 @@ class PanelDocente(ctk.CTkToplevel):
             image=icono_ctk("refresh", "#ffffff", 14),
             compound="left",
             height=32,
-            width=108,
+            width=98,
             corner_radius=10,
             fg_color=self.tema["btn_stage_pill"],
             hover_color=self.tema["btn_stage_pill_hover"],
             font=ctk.CTkFont(size=12, weight="bold"),
             command=lambda: self._verificar_ollama_async(forzar=True),
         )
-        self.btn_refrescar_ollama.pack(side="left")
+        self.btn_refrescar_ollama.pack(side="left", padx=(0, 6))
+
+        self.btn_descargar_ollama = ctk.CTkButton(
+            fila_ollama_ctrl,
+            text="Descargar Ollama",
+            image=icono_ctk("globe", "#ffffff", 13),
+            compound="left",
+            height=32,
+            width=142,
+            corner_radius=10,
+            fg_color=self.tema["btn_purple"],
+            hover_color=self.tema["btn_purple_hover"],
+            font=ctk.CTkFont(size=11, weight="bold"),
+            command=lambda: webbrowser.open("https://ollama.com/download"),
+        )
+        self.btn_descargar_ollama.pack(side="left")
 
         # --- Tarjeta 2: Temporizador Micro-Pomodoro y Comprobación Activa ---
         card_rel = ctk.CTkFrame(marco, fg_color=self.tema["card_bg"], border_color=self.tema["card_border"], border_width=2, corner_radius=20)
@@ -2029,7 +2048,7 @@ class PanelDocente(ctk.CTkToplevel):
         self.sw_privado.pack(anchor="w", padx=18, pady=8)
 
         fila_key = ctk.CTkFrame(card_ia, fg_color="transparent")
-        fila_key.pack(fill="x", padx=18, pady=(4, 16))
+        fila_key.pack(fill="x", padx=18, pady=(4, 8))
 
         ctk.CTkLabel(fila_key, text="Clave Gemini (.env):", font=ctk.CTkFont(size=12, weight="bold"), text_color=self.tema["text_primary"]).pack(side="left", padx=(0, 8))
         self.entry_api_key = ctk.CTkEntry(fila_key, width=220, height=36, corner_radius=12, show="•")
@@ -2077,6 +2096,29 @@ class PanelDocente(ctk.CTkToplevel):
             command=self._probar_conexion_ia,
         )
         self.btn_probar_ia.pack(side="left", padx=6)
+
+        fila_ayuda_ia = ctk.CTkFrame(card_ia, fg_color="transparent")
+        fila_ayuda_ia.pack(fill="x", padx=18, pady=(0, 14))
+        ctk.CTkLabel(
+            fila_ayuda_ia,
+            text="¿No tienes clave de Gemini? Es gratuita y opcional en Google AI Studio:",
+            font=ctk.CTkFont(size=11),
+            text_color=self.tema["text_secondary"],
+        ).pack(side="left")
+        self.btn_crear_api_key = ctk.CTkButton(
+            fila_ayuda_ia,
+            text="Crear API Key en Google AI Studio",
+            image=icono_ctk("globe", "#ffffff", 14),
+            compound="left",
+            height=30,
+            width=235,
+            corner_radius=10,
+            fg_color=self.tema["btn_purple"],
+            hover_color=self.tema["btn_purple_hover"],
+            font=ctk.CTkFont(size=11, weight="bold"),
+            command=lambda: webbrowser.open("https://aistudio.google.com/app/apikey"),
+        )
+        self.btn_crear_api_key.pack(side="right")
 
         if self.ia and hasattr(self.ia, "obtener_info_ollama"):
             try:
@@ -2280,9 +2322,32 @@ class PanelDocente(ctk.CTkToplevel):
         ).pack(anchor="w", padx=18, pady=(16, 4))
         ctk.CTkLabel(card_pin, text="Cifrado con PBKDF2-HMAC-SHA256 + bloqueo anti-intentos:", font=ctk.CTkFont(size=12), text_color=self.tema["text_secondary"]).pack(anchor="w", padx=18, pady=(0, 10))
 
-        self.ent_pin_actual = ctk.CTkEntry(card_pin, placeholder_text="PIN actual (ej. 1234)", show="•", width=240, height=36, corner_radius=12)
+        def _validar_4_digitos(valor: str) -> bool:
+            return valor == "" or (valor.isdigit() and len(valor) <= 4)
+
+        vcmd_pin = (self.register(_validar_4_digitos), "%P")
+
+        self.ent_pin_actual = ctk.CTkEntry(
+            card_pin,
+            placeholder_text="PIN actual (ej. 1234)",
+            show="•",
+            width=240,
+            height=36,
+            corner_radius=12,
+            validate="key",
+            validatecommand=vcmd_pin,
+        )
         self.ent_pin_actual.pack(anchor="w", padx=18, pady=4)
-        self.ent_pin_nuevo = ctk.CTkEntry(card_pin, placeholder_text="Nuevo PIN (4 a 6 dígitos)", show="•", width=240, height=36, corner_radius=12)
+        self.ent_pin_nuevo = ctk.CTkEntry(
+            card_pin,
+            placeholder_text="Nuevo PIN (4 dígitos)",
+            show="•",
+            width=240,
+            height=36,
+            corner_radius=12,
+            validate="key",
+            validatecommand=vcmd_pin,
+        )
         self.ent_pin_nuevo.pack(anchor="w", padx=18, pady=4)
 
         def _actualizar_pin():
@@ -2305,8 +2370,8 @@ class PanelDocente(ctk.CTkToplevel):
                         parent=self,
                     )
                 return
-            if not nvo.isdigit() or not (4 <= len(nvo) <= 6):
-                messagebox.showwarning("Formato inválido", "El nuevo PIN debe tener entre 4 y 6 números.", parent=self)
+            if not nvo.isdigit() or len(nvo) != 4:
+                messagebox.showwarning("Formato inválido", "El nuevo PIN debe tener exactamente 4 números.", parent=self)
                 return
             self.db.cambiar_pin_docente(nvo)
             self.ent_pin_actual.delete(0, "end")

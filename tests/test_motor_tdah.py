@@ -358,7 +358,7 @@ class TestHaruProyectoIntegrador(unittest.TestCase):
         self.assertIsInstance(self.db.obtener_auditoria_eventos(limite=None), list)
 
         # 4) Validación estricta de entradas en cambiar_pin_docente, guardar_tarea y recompensas
-        for pin_invalido in ("12a4", "123", "1234567", "", None, "１２３４"):
+        for pin_invalido in ("12a4", "123", "12345", "123456", "1234567", "", None, "１２３４"):
             self.assertFalse(self.db.cambiar_pin_docente(pin_invalido))
         self.assertTrue(self.db.cambiar_pin_docente("2468"))
         self.assertTrue(self.db.verificar_pin_docente("2468"))
