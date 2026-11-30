@@ -10,6 +10,12 @@
   <sub>Universidad Salesiana de Bolivia · Carrera de Ingeniería de Sistemas · Windows 10/11 · Python 3.10–3.14 · Privacidad Ley N.º 548</sub>
 </p>
 
+<p align="center">
+  <strong>Página Web Oficial (Descargas Windows / Android e Informe Final PDF):</strong><br>
+  <a href="https://haru-tdah.vercel.app/">https://haru-tdah.vercel.app/</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Leonardo1659/HARU_TDAH/releases">GitHub Releases (v2.2.0)</a>
+</p>
+
 ---
 
 ### Integrantes del Equipo
